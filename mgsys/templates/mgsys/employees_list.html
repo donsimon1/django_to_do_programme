@@ -1,0 +1,38 @@
+{% extends "base.html" %} {% block content %}
+<div class="max-w-4xl mx-auto mt-10">
+	<h1 class="text-2xl font-bold text-blue-600 mb-6 text-center">
+		Employees List
+	</h1>
+
+	<table class="min-w-full bg-white border border-gray-200">
+		<thead>
+			<tr>
+				<th class="py-2 px-4 border-b">ID</th>
+				<th class="py-2 px-4 border-b">First Name</th>
+				<th class="py-2 px-4 border-b">Last Name</th>
+				<th class="py-2 px-4 border-b">Designation</th>
+				<th class="py-2 px-4 border-b">Email</th>
+				<th class="py-2 px-4 border-b">Phone</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for employee in employees %}
+			<tr>
+				<td class="py-2 px-4 border-b">{{ forloop.counter }}</td>
+				<td class="py-2 px-4 border-b">
+          <a href="{% url 'employee_detail' employee.id %}">{{ employee.first_name }}</a>
+        </td>
+				<td class="py-2 px-4 border-b">{{ employee.last_name }}</td>
+				<td class="py-2 px-4 border-b">{{ employee.designation }}</td>
+				<td class="py-2 px-4 border-b">{{ employee.email_address }}</td>
+				<td class="py-2 px-4 border-b">{{ employee.phone_number }}</td>
+			</tr>
+			{% empty %}
+			<tr>
+				<td colspan="6" class="py-4 px-4 text-center">No employees found.</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</div>
+{% endblock %}
