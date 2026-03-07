@@ -1,0 +1,30 @@
+{% extends 'base.html' %} {% block content %}
+<div>
+	<h1 class="text-center text-4xl font-bold mb-3">Employees List</h1>
+	<div class="overflow-x-auto mb-4">
+		<table
+			class="min-w-full border border-gray-900 bg-white rounded-lg overflow-hidden">
+			<thead class="text-green-700">
+				<tr class="border border-green-700 font-bold text-xl">
+          <td>#</td>
+					<td>Full Name</td>
+					<td>Designation</td>
+					<td>Phone Number</td>
+					<td>Email</td>
+				</tr>
+			</thead>
+			<tbody>
+				{% for emp in employees %}
+				<tr>
+          <td>{{emp.id}}</td>
+					<td><a href="{% url 'employee_detail' emp.id %}">{{ emp.first_name }} {{ emp.last_name }}</a></td>
+					<td>{{ emp.designation }}</td>
+					<td>{{ emp.phone_number }}</td>
+					<td>{{ emp.email_address }}</td>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+	{% endblock %}
+</div>
