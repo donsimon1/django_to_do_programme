@@ -1,14 +1,12 @@
 {% extends "base.html" %} {% block content%}
 <div class="mx-auto max-w-2xl shadow p-12">
 	<div>
-		<img src="{{ employee.photo.url }}" height="50" alt="employee photo" />
+		<img
+			src="{{ employee.photo.url }}"
+			class="w-64 h-auto"
+			alt="employee photo" />
 	</div>
 	<div class="card-body">
-		<p>
-			Lorem, ipsum dolor sit amet consectetur adipisicing elit. Velit nulla officia
-			aliquid tempora commodi ullam beatae, explicabo unde architecto fugit dicta
-			iure. Corporis fuga laboriosam minima quod recusandae incidunt commodi!
-		</p>
 		<p class="text-blue-600 font-bold">
 			{{ employee.first_name }} {{ employee.last_name }}
 		</p>

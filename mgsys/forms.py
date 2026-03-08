@@ -22,8 +22,9 @@ class ContactForm(forms.ModelForm):
                 "placeholder": "Email"
             }),
             "cc_myself": forms.CheckboxInput(attrs={
-                "class": "h-5 w-5 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
+                "class": "h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
             }),
+
         }
 
 
@@ -42,7 +43,7 @@ class EmployeeForm(forms.ModelForm):
                 "class": "w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none",
                 "placeholder": "Last Name"
             }),
-            "photo": forms.ClearableFileInput(attrs={
+            "photo": forms.FileInput(attrs={
                 "class": "w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none",
             }),
             "designation": forms.TextInput(attrs={
@@ -57,4 +58,5 @@ class EmployeeForm(forms.ModelForm):
                 "class": "w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none",
                 "placeholder": "Phone Number"
             }),
+            
         }

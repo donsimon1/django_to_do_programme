@@ -1,4 +1,4 @@
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.contrib import messages
 from todo.forms import TaskForm
 from todo.models import Task
@@ -31,7 +31,7 @@ def add_task(request):
 
 def mark_as_done(request, pk):
     if request.method == "GET":
-        task = Task.objects.get(pk=pk)
+        task = get_object_or_404(Task, pk=pk)
         # the first pk is from the model, the second pk is from the url
         task.is_completed = True
         task.save()
@@ -41,7 +41,7 @@ def mark_as_done(request, pk):
 
 def mark_as_undone(request, pk):
     if request.method == "GET":
-        task = Task.objects.get(pk=pk)
+        task = get_object_or_404(Task, pk=pk)
         # the first pk is from the model, the second pk is from the url
         task.is_completed = False
         task.save()
@@ -51,14 +51,14 @@ def mark_as_undone(request, pk):
 
 def delete_task(request, pk):
     if request.method == "GET":
-        task = Task.objects.get(pk=pk)
+        task = get_object_or_404(Task, pk=pk)
         task.delete()
         messages.success(request, "Task deleted successfully.")
         return redirect('index')
     return render(request, 'todo/index.html')
 
 def edit_task(request, pk):
-    task = Task.objects.get(pk=pk)
+    task = get_object_or_404(Task, pk=pk)
     if request.method == "POST":
         form = TaskForm(request.POST, instance=task)
         if form.is_valid():

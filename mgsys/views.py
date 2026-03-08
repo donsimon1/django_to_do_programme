@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, redirect, render
 from .forms import ContactForm
 from django.contrib import messages
 from .forms import EmployeeForm
@@ -15,6 +15,7 @@ def index(request):
             form.save()
             messages.success(
                 request, "Your message has been sent successfully.")
+
             form = ContactForm()  # Clear the form after saving
     else:
         form = ContactForm()
@@ -28,6 +29,7 @@ def create_employee(request):
         if form.is_valid():
             form.save()
             messages.success(request, "Employee created successfully.")
+            # return redirect('employees_list')
             form = EmployeeForm()  # Clear the form after saving
     else:
         form = EmployeeForm()
@@ -40,7 +42,7 @@ def employees_list(request):
 
 
 def employee_detail(request, pk):
-    employee = Employee.objects.get(pk=pk)
+    employee = get_object_or_404(Employee, pk=pk)
     context = {
         'employee': employee
     }

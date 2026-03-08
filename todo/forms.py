@@ -9,5 +9,5 @@ class TaskForm(forms.ModelForm):
         widgets = {
             'task': forms.TextInput(attrs={
                 'class': 'w-full border rounded-md p-3 shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none',
-                'placeholder': 'Add new Task...'}),
+                'placeholder': 'Add new Task...', 'name': "task"}),
         } 

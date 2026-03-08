@@ -23,6 +23,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('todo.urls')),
     path('employees/', include('employees.urls')),
+    path('mgsys/', include('mgsys.urls')),
 ]
 
 if settings.DEBUG:

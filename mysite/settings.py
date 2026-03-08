@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'theme',
     'todo',
     'employees',
+    'mgsys',
 ]
 
 if DEBUG:
