@@ -1,3 +1,8 @@
+from .models import Task
+from django.shortcuts import get_object_or_404, redirect
+from .forms import TaskForm
+from django.shortcuts import render, redirect
+import sweetify
 from django.shortcuts import get_object_or_404, redirect, render
 from django.contrib import messages
 from todo.forms import TaskForm
@@ -20,24 +25,59 @@ def index(request):
 
 
 def add_task(request):
+    tasks = TaskForm(request.POST or None)
+
     if request.method == "POST":
-        tasks = TaskForm(request.POST)
         if tasks.is_valid():
             tasks.save()
-            messages.success(request, "Task added successfully.")
+
+            # ✅ Success toast
+            sweetify.toast(
+                request,
+                "Task added successfully ✅",
+                icon="success",
+                position="top-end",
+                timer=2500,
+                showConfirmButton=False
+            )
+
             return redirect('todo_index')
+
+        else:
+            # ❌ Error toast
+            sweetify.toast(
+                request,
+                "Failed to add task ❌",
+                icon="error",
+                position="top-end",
+                timer=3000,
+                showConfirmButton=False
+            )
+
     return render(request, 'todo/add_task.html', {'tasks': tasks})
 
 
 def mark_as_done(request, pk):
     if request.method == "GET":
         task = get_object_or_404(Task, pk=pk)
-        # the first pk is from the model, the second pk is from the url
+
         task.is_completed = True
         task.save()
-        messages.success(request, "Task marked as completed.")
+
+        # ✅ SweetAlert toast
+        sweetify.toast(
+            request,
+            "Task marked as completed ✅",
+            icon="success",
+            position="top-end",
+            timer=2000,
+            showConfirmButton=False
+        )
+
         return redirect('todo_index')
-    return render(request, 'todo/index.html')
+
+    return redirect('todo_index')
+
 
 def mark_as_undone(request, pk):
     if request.method == "GET":
@@ -45,17 +85,37 @@ def mark_as_undone(request, pk):
         # the first pk is from the model, the second pk is from the url
         task.is_completed = False
         task.save()
-        messages.success(request, "Task marked as not completed.")
+        # ✅ SweetAlert toast
+        sweetify.toast(
+            request,
+            "Task marked as undone 🌹",
+            icon="error",
+            position="top-end",
+            timer=2000,
+            showConfirmButton=False
+        )
+
         return redirect('todo_index')
     return render(request, 'todo/index.html')
+
 
 def delete_task(request, pk):
     if request.method == "GET":
         task = get_object_or_404(Task, pk=pk)
         task.delete()
-        messages.success(request, "Task deleted successfully.")
+        # ✅ SweetAlert toast
+        sweetify.toast(
+            request,
+            "Task deleted successfully ✅",
+            icon="error",
+            position="top-end",
+            timer=2000,
+            showConfirmButton=False
+        )
+
         return redirect('todo_index')
     return render(request, 'todo/index.html')
+
 
 def edit_task(request, pk):
     task = get_object_or_404(Task, pk=pk)
@@ -63,8 +123,17 @@ def edit_task(request, pk):
         form = TaskForm(request.POST, instance=task)
         if form.is_valid():
             form.save()
-            messages.success(request, "Task updated successfully.")
-            return redirect('todo_index')
+            # ✅ SweetAlert toast
+        sweetify.toast(
+            request,
+            "Task Updated Successfully ✅",
+            icon="success",
+            position="top-end",
+            timer=2000,
+            showConfirmButton=False
+        )
+
+        return redirect('todo_index')
     else:
         form = TaskForm(instance=task)
-    return render(request, 'todo/edit_task.html', {'form': form, 'task': task})  
+    return render(request, 'todo/edit_task.html', {'form': form, 'task': task})

@@ -51,3 +51,6 @@ Verification
 To see if it's working, try pasting a Flowbite component (like a Tooltip or Dropdown) into one of your templates. If the colors and positioning look right, the CSS is working; if the clicking/hovering works, the JS is working.
 
 Would you like a snippet of a Flowbite Navbar or Sidebar specifically converted for Django template tags (using {% url %} and active-link logic)?
+
+## django-widget-tweaks 1.5.1
+https://pypi.org/project/django-widget-tweaks/

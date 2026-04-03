@@ -49,7 +49,8 @@ INSTALLED_APPS = [
     'mgsys',
     'students',
     'courses',
-    'sweetalart'
+    'sweetalart',
+    'sweetify',
     
    
 ]
