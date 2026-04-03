@@ -41,9 +41,9 @@ def employees_list(request):
     return render(request, "mgsys/employees_list.html", {"employees": employees})
 
 
-def employee_detail(request, pk):
+def employee_info(request, pk):
     employee = get_object_or_404(Employee, pk=pk)
     context = {
         'employee': employee
     }
-    return render(request, "mgsys/employee_detail.html", context)
+    return render(request, "mgsys/employee_info.html", context)

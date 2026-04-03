@@ -24,6 +24,9 @@ urlpatterns = [
     path('', include('todo.urls')),
     path('employees/', include('employees.urls')),
     path('mgsys/', include('mgsys.urls')),
+    path('students/', include('students.urls')),
+    path('courses/', include('courses.urls')),
+    path('sweet/', include('sweetalart.urls')),
 ]
 
 if settings.DEBUG:

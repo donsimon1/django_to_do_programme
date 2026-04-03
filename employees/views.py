@@ -21,3 +21,6 @@ def employee_details(request, pk):
         'employee': employee
     }
     return render(request, 'employees/employee_details.html', context)
+
+def modal(request):
+    return render(request, 'employees/modal.html')
